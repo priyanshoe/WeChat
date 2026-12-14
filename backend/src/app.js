@@ -1,0 +1,30 @@
+import { configDotenv } from "dotenv";
+import express from "express"
+import cors from "cors"
+import authRoutes from "./routes/auth.routes.js"
+import userRoutes from "./routes/user.routes.js"
+
+// create server
+const app = express();
+
+// util middelwares
+configDotenv()
+app.use(express.json())
+
+// cors config
+app.use(cors({
+  origin: [
+    "http://localhost:3000", // frontend URL
+    process.env.ACCESS_URL
+  ],
+  credentials: true                // 👈 allow cookies
+}));
+
+// routes
+// auth route
+app.use("/api/auth",authRoutes)
+
+// user routes
+app.use("/api/user",userRoutes)
+
+export default app;

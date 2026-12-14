@@ -1,0 +1,6 @@
+{
+  "name": "Relay",
+  "description": "A clean, responsive real-time messaging workspace built with React, Tailwind CSS, and Axios.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
