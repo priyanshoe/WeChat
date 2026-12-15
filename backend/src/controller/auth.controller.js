@@ -77,4 +77,16 @@ async function authMe(req,res){
     }
 }
 
-export { signUp, signIn,authMe }
+async function signOut(req,res){
+    try {
+        const token = req.cookies.token;
+        if(token){
+            res.clearCookie("token")
+        }
+        return res.status(200).json({success:true,message:"user sign out"})
+    } catch (error) {
+        return res.status(500).json({success:false,message:"user sign out failed", error:error?.message})
+    }
+}
+
+export { signUp, signIn,authMe, signOut }
