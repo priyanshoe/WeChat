@@ -15,21 +15,21 @@ import api from './api.js';
  */
 export const messageService = {
   async getMessages(userId) {
-    const response = await api.get(`/messages/${userId}`);
-    if (Array.isArray(response.data)) {
-      return response.data;
+    const response = await api.get(`/message/${userId}`);
+    if (Array.isArray(response.data?.data)) {
+      return response.data?.data;
     }
-    if (Array.isArray(response.data?.messages)) {
-      return response.data.messages;
+    if (Array.isArray(response?.data.data?.messages)) {
+      return response.data?.data.messages;
     }
     return [];
   },
 
   async sendMessage({ receiverId, text }) {
-    const response = await api.post('/messages', {
+    const response = await api.post('/message', {
       receiverId,
       text,
     });
-    return response.data?.message ?? response.data;
+    return response?.data.data?.messages ?? response.data?.data;
   },
 };

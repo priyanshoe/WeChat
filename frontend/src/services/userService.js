@@ -25,7 +25,7 @@ export const userService = {
   },
 
   async getUserById(userId) {
-    const response = await api.get(`/users/${userId}`);
-    return response.data?.user ?? response.data;
+    const response = await api.get(`/user/${userId}`);
+    return response.data?.data?.user ?? response.data?.data;
   },
 };

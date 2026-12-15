@@ -4,6 +4,7 @@ import cors from "cors"
 import cookieParser from "cookie-parser"
 import authRoutes from "./routes/auth.routes.js"
 import userRoutes from "./routes/user.routes.js"
+import messageRoutes from "./routes/message.route.js"
 
 // create server
 const app = express();
@@ -28,5 +29,9 @@ app.use("/api/auth",authRoutes)
 
 // user routes
 app.use("/api/user",userRoutes)
+
+// message routes
+app.use("/api/message", messageRoutes)
+
 
 export default app;
