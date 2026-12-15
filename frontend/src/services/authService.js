@@ -40,7 +40,7 @@ export const authService = {
 
   async getCurrentUser() {
     const response = await api.get('/auth/me');
-    return response.data?.user ?? response.data;
+    return response?.data.data?.user ?? response.data?.data;
   },
 
   async logout() {
