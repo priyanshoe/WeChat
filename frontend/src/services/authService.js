@@ -27,7 +27,7 @@ export const authService = {
       email,
       password,
     });
-    return response.data?.user ?? response.data;
+    return response?.data.data?.user ?? response.data?.data;
   },
 
   async login({ email, password }) {
