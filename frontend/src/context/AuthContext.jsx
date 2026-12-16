@@ -12,7 +12,6 @@ export function AuthProvider({ children }) {
   useEffect(()=>{
     if(user){
       socket.connect();
-      socket.emit("join")
     }
 
     return ()=>{

@@ -6,6 +6,7 @@ import { useAuth } from '../context/AuthContext.jsx';
 import { userService } from '../services/userService.js';
 import { messageService } from '../services/messageService.js';
 import { getApiErrorMessage } from '../services/api.js';
+import Chat from '../socket/Chat.jsx';
 
 export default function Dashboard() {
   const navigate = useNavigate();
@@ -131,6 +132,7 @@ export default function Dashboard() {
 
   return (
     <div className="flex h-dvh w-full overflow-hidden bg-gray-50">
+      <Chat/>
       <div
         className={`${
           selectedUser ? 'hidden md:flex' : 'flex'

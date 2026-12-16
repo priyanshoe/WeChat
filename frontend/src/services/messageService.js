@@ -1,3 +1,4 @@
+import socket from '../socket/Socket.js';
 import api from './api.js';
 
 /**
@@ -26,10 +27,18 @@ export const messageService = {
   },
 
   async sendMessage({ receiverId, text }) {
-    const response = await api.post('/message', {
-      receiverId,
-      text,
-    });
-    return response?.data.data?.messages ?? response.data?.data;
+    // const response = await api.post('/message', {
+    //   receiverId,
+    //   text,
+    // });
+    return new Promise((resolve, reject) =>{
+      socket.emit("send-message", receiverId, text, (response) =>{
+          if(!response.success){
+            return reject(new Error(response.message))
+          }
+          resolve(response.data)
+          
+      })
+    })
   },
 };

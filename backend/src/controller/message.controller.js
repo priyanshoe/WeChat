@@ -11,6 +11,16 @@ async function create(req,res){
     }
 }
 
+async function newMessage(senderId,receiverId,text){
+    try {
+        const message = await messageModel.create({ senderId, receiverId, text })
+        return {success:true, message:"message saved", data:message}
+    } catch (error) {
+        console.log("error in newMessage" +error);
+        return {success:false, message:"failed to save message", error:error}
+    }
+}
+
 async function getUserMessages(req,res){
     try {
         const myId = req.user.id;
@@ -28,4 +38,4 @@ async function getUserMessages(req,res){
     }
 }
 
-export { create, getUserMessages }
+export { create, getUserMessages,newMessage }
