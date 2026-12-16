@@ -13,6 +13,8 @@ export default function Dashboard() {
   const { user, logout } = useAuth();
 
   const [users, setUsers] = useState([]);
+  console.log(users);
+  
   const [loadingUsers, setLoadingUsers] = useState(true);
   const [usersError, setUsersError] = useState('');
 
@@ -132,7 +134,7 @@ export default function Dashboard() {
 
   return (
     <div className="flex h-dvh w-full overflow-hidden bg-gray-50">
-      <Chat setMessages={setMessages}/>
+      <Chat setMessages={setMessages} setUsers={setUsers}/>
       <div
         className={`${
           selectedUser ? 'hidden md:flex' : 'flex'

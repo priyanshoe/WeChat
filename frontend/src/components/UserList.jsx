@@ -75,7 +75,9 @@ export default function UserList({
         const contactId = contact._id || contact.id;
         const displayName = contact.fullName || contact.name || 'Unnamed User';
         const secondaryText = contact.email || contact.username || '';
-        const avatarUrl = contact.profilePicture || contact.avatar || '';
+        const avatarUrl =
+          contact.profilePicture || contact.avatar || contact.profile?.avatar || '';
+        const isOnline = Boolean(contact.profile?.isOnline ?? contact.isOnline);
         const isSelected = selectedUserId === contactId;
 
         return (
@@ -88,17 +90,26 @@ export default function UserList({
               isSelected ? 'bg-emerald-50' : 'bg-white hover:bg-gray-50'
             }`}
           >
-            {avatarUrl ? (
-              <img
-                src={avatarUrl}
-                alt={displayName}
-                className="h-10 w-10 rounded-full object-cover border border-gray-200 shrink-0"
+            <div className="relative shrink-0">
+              {avatarUrl ? (
+                <img
+                  src={avatarUrl}
+                  alt={displayName}
+                  className="h-10 w-10 rounded-full object-cover border border-gray-200"
+                />
+              ) : (
+                <div className="flex h-10 w-10 items-center justify-center rounded-full bg-gray-100 text-xs font-semibold text-gray-700 border border-gray-200">
+                  {getInitials(displayName)}
+                </div>
+              )}
+              <span
+                title={isOnline ? 'Online' : 'Offline'}
+                aria-label={isOnline ? 'Online' : 'Offline'}
+                className={`absolute bottom-0 right-0 h-2.5 w-2.5 rounded-full ring-2 ${
+                  isSelected ? 'ring-emerald-50' : 'ring-white'
+                } ${isOnline ? 'bg-emerald-500' : 'bg-gray-300'}`}
               />
-            ) : (
-              <div className="flex h-10 w-10 items-center justify-center rounded-full bg-gray-100 text-xs font-semibold text-gray-700 border border-gray-200 shrink-0">
-                {getInitials(displayName)}
-              </div>
-            )}
+            </div>
 
             <div className="min-w-0 flex-1">
               <p className="truncate text-sm font-medium text-gray-900">
