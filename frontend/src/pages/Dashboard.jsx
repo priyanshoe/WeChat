@@ -132,7 +132,7 @@ export default function Dashboard() {
 
   return (
     <div className="flex h-dvh w-full overflow-hidden bg-gray-50">
-      <Chat/>
+      <Chat setMessages={setMessages}/>
       <div
         className={`${
           selectedUser ? 'hidden md:flex' : 'flex'

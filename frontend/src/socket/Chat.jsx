@@ -1,21 +1,42 @@
+
 import { useEffect } from "react";
 import socket from "./Socket";
 
-export default function Chat(){
+export default function Chat({ setMessages }) {
 
-    useEffect(()=>{
+    useEffect(() => {
 
-        socket.on("connect",()=>{
+        const handleConnect = () => {
             console.log(`socket connected with id ${socket.id}`);
-        })
+        };
 
-        socket.on("disconnect",()=>{
-            console.log(`socket disconnected`);
-        })
+        const handleDisconnect = () => {
+            console.log("socket disconnected");
+        };
 
-        socket.on("connect_error",()=>{
-            console.log(`error in socket connection`);
-        });
+        const handleConnectError = (error) => {
+            console.log("Socket connection error:", error);
+        };
 
-    })
+        const handleReceiveMessage = (data) => {
+            console.log("Message received:", data);
+
+            setMessages((prev) => [...prev, data.data]);
+        };
+
+        socket.on("connect", handleConnect);
+        socket.on("disconnect", handleDisconnect);
+        socket.on("connect_error", handleConnectError);
+        socket.on("receive-message", handleReceiveMessage);
+
+        return () => {
+            socket.off("connect", handleConnect);
+            socket.off("disconnect", handleDisconnect);
+            socket.off("connect_error", handleConnectError);
+            socket.off("receive-message", handleReceiveMessage);
+        };
+
+    }, [setMessages]);
+
+    return null;
 }

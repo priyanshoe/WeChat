@@ -19,10 +19,7 @@ export default function initializeSocket(io){
             const senderId = socket.user.id;
             const data = await newMessage(senderId, receiverId, text);
             callback(data)
-            // socket.to(receiverId).emit("receive-message",{data})
-            console.log(data);
-            
-            return data;
+            socket.to(receiverId).emit("receive-message",data)
         })
         
     })
