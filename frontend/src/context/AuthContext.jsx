@@ -1,12 +1,24 @@
 import { createContext, useContext, useState, useEffect, useCallback } from 'react';
 import { authService } from '../services/authService.js';
 import { getApiErrorMessage } from '../services/api.js';
+import socket from '../socket/Socket.js';
 
 const AuthContext = createContext(null);
 
 export function AuthProvider({ children }) {
   const [user, setUser] = useState(null);
   const [loading, setLoading] = useState(true);
+
+  useEffect(()=>{
+    if(user){
+      socket.connect();
+      socket.emit("join")
+    }
+
+    return ()=>{
+      socket.disconnect();
+    }
+  },[user])
 
   useEffect(() => {
     let isMounted = true;

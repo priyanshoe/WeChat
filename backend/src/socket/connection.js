@@ -11,7 +11,8 @@ export default function initializeSocket(io){
             console.log(`socket disconnected with id ${socket.id}`);
         })
 
-        socket.on("join",(userId)=>{
+        socket.on("join",()=>{
+            const userId = socket.user.id
             socket.join(userId)
             console.log(`${userId} joined the room`);
         })
