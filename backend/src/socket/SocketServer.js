@@ -10,6 +10,10 @@ export default function SocketServer(io){
         socket.on("disconnect", ()=>{
             console.log(`socket disconnected with ID: ${socket.id}`);
         })
+
+        // join self room
+        const userId = String(socket.user.id)
+        socket.join(userId)
         
     })
 
