@@ -40,6 +40,10 @@ export function createApp({ io = null, presence }) {
     res.status(404).json({ message: 'API endpoint not found.' });
   });
 
+  app.get(["/", "/health"], (req, res) => {
+    res.status(404).json({ message: 'server running' });
+  });
+
   // Centralized error handler
   app.use((err, req, res, _next) => {
     if (err?.message === 'CORS origin not allowed') {
