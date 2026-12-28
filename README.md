@@ -4,6 +4,9 @@ A full-stack real-time chat application built with **MongoDB (Mongoose)**, **Exp
 
 Authentication uses **bcrypt** password hashing and **JWT** stored in **HTTP-only cookies**, shared seamlessly across REST endpoints and Socket.IO connections.
 
+
+🌐 **Live Demo:** <a href="https://wechat-client.onrender.com/login" target="_blank" rel="noopener noreferrer">WeChat – Live Demo</a>
+
 ## Project Structure
 
 ```text
