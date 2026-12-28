@@ -65,7 +65,7 @@ function parseOptionalBoolean(value) {
 }
 
 export const env = {
-  port: Number(process.env.PORT) || 5000,
+  port: Number(process.env.PORT) || 8000,
   nodeEnv: NODE_ENV,
   isProduction: IS_PRODUCTION,
   mongoUri: process.env.MONGODB_URI?.trim() || '',
